@@ -80,7 +80,7 @@ class MachineController extends Controller
             'jobs' => function ($query) {
                 $query->limit(10);
             },
-            'states'=> function ($query) {
+            'states' => function ($query) {
                 $query->with('job');
                 $query->limit(10);
             },
