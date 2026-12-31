@@ -45,6 +45,7 @@ The following curl command is an example of how to push a remaining time of 4 mi
 ```
 curl -X "POST" "http://laundry-host.test/api/machines/1/machine_states" \
      -H 'MachineToken: YourMachineTokenHere' \
+     -H 'Content-Type: application/json' \
      -d $'{
   "seconds_remaining": 240
 }'
