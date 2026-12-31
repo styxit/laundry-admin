@@ -56,6 +56,8 @@ return [
 
     'trim' => [
         'recent' => 20160, // 2 weeks.
+        'pending' => 20160, // 2 weeks.
+        'completed' => 20160, // 2 weeks.
         'failed' => 40320, // 4 weeks.
     ],
 

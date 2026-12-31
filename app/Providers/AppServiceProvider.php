@@ -23,8 +23,8 @@ class AppServiceProvider extends ServiceProvider
             return ! is_null($request->user());
         });
 
-        // Let the paginator render bootstrap 3 compatible links.
-        Paginator::useBootstrapThree();
+        // Let the paginator render bootstrap 5 compatible links.
+        Paginator::useBootstrapFive();
 
         // Format seconds to readable time format.
         Blade::directive('duration', function ($expression) {
