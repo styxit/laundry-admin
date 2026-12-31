@@ -58,9 +58,9 @@ class MachineController extends Controller
 
         // Store machine in database.
         $machine = new Machine();
-        $machine->name = $request->get('name');
-        $machine->brand = $request->get('brand');
-        $machine->model = $request->get('model');
+        $machine->name = $request->input('name');
+        $machine->brand = $request->input('brand');
+        $machine->model = $request->input('model');
         $machine->token = Str::random(32);
         $machine->user_id = Auth::id();
         $machine->save();
