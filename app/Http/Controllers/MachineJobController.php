@@ -19,10 +19,14 @@ class MachineJobController extends Controller
      */
     public function show($id)
     {
+        $job = MachineJob::with('states', 'machine')->findOrFail($id);
+
         return view(
             'machine_jobs.show',
             [
-                'job' => MachineJob::with('states', 'machine')->findOrfail($id),
+                'job' => $job,
+                // The table of states shows one page at a time.
+                'states' => $job->states()->paginate(15),
             ]
         );
     }

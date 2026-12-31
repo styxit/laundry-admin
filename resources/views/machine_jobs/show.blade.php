@@ -56,7 +56,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                        @foreach ($job->states as $state)
+                        @foreach ($states as $state)
                             <tr>
                                 <td>{{ $state->seconds_remaining }}</td>
                                 <td>@duration($state->seconds_remaining)</td>
@@ -75,6 +75,12 @@
                         </tbody>
                     </table>
                 </div>
+
+                @if ($states->hasPages())
+                    <div class="mt-3">
+                        {{ $states->links() }}
+                    </div>
+                @endif
             </x-adminlte-card>
         </div>
     </div>
