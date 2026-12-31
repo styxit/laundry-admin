@@ -28,13 +28,13 @@ class MachineStateController extends Controller
             ]
         );
         // If the remaining time is 0 and there is no active job; ignore this state.
-        if ($request->get('seconds_remaining') == 0 && $machineJob->where('machine_id', $machineId)->isActive()->get()->isEmpty()) {
+        if ($request->input('seconds_remaining') == 0 && $machineJob->where('machine_id', $machineId)->isActive()->get()->isEmpty()) {
             return;
         }
 
         // Store machine state in database.
         $state = new MachineState;
-        $state->seconds_remaining = $request->get('seconds_remaining');
+        $state->seconds_remaining = $request->input('seconds_remaining');
         $state->machine()->associate($machineId);
         $state->save();
 

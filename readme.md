@@ -5,6 +5,11 @@
 
 ## Application setup
 
+### Requirements
+- PHP 8.3 or newer, for both the web server and the command line (cron and Horizon).
+- The PHP extensions `pdo_mysql`, `mbstring`, `xml`, `curl`, `pcntl` and `posix`.
+- The PHP extension `redis` when Redis is used, for example for the queue with Horizon.
+
 ### Installation steps
 - Clone the project
 - Do a `composer install`
@@ -40,6 +45,7 @@ The following curl command is an example of how to push a remaining time of 4 mi
 ```
 curl -X "POST" "http://laundry-host.test/api/machines/1/machine_states" \
      -H 'MachineToken: YourMachineTokenHere' \
+     -H 'Content-Type: application/json' \
      -d $'{
   "seconds_remaining": 240
 }'

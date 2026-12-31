@@ -3,84 +3,72 @@
 @section('title', 'User settings')
 
 @section('content_header')
-    <h1>User settings</h1>
+    <h1 class="fs-3 mb-0">User settings</h1>
 @stop
 
 @section('content')
     <div class="row">
-        <div class="col-md-4">
+        <div class="col-lg-4">
             <!-- Profile Image -->
-            <div class="box box-primary">
-                <div class="box-body box-profile">
-                    <img class="profile-user-img img-responsive img-circle" src="@include('components.gravatar_url', ['email' => Auth::user()->email ])" alt="User profile picture">
-                    <h3 class="profile-username text-center">{{ Auth::user()->name }}</h3>
-                    <p class="text-muted text-center">{{ Auth::user()->email }}</p>
-                    <ul class="list-group list-group-unbordered">
-                        <li class="list-group-item">
-                            <b>Timezone</b> <span class="pull-right">{{ Auth::user()->timezone }}</span>
-                        </li>
-                        <li class="list-group-item">
-                            <b>Member since</b> <a class="pull-right">{{ Auth::user()->created_at->format('F Y') }}</a>
-                        </li>
-                        <li class="list-group-item">
-                            <b>Machines</b> <a class="pull-right">{{ Auth::user()->machines()->count() }}</a>
-                        </li>
-                    </ul>
-                </div>
-                <!-- /.box-body -->
-            </div>
-            <!-- /.box -->
+            <x-adminlte-card theme="primary" theme-mode="outline">
+                <img class="rounded-circle img-thumbnail d-block mx-auto" width="100" height="100" src="{{ Auth::user()->adminlte_image() }}" alt="User profile picture">
+                <h3 class="fs-4 text-center mt-2 mb-1">{{ Auth::user()->name }}</h3>
+                <p class="text-body-secondary text-center">{{ Auth::user()->email }}</p>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item px-0">
+                        <b>Timezone</b> <span class="float-end">{{ Auth::user()->timezone }}</span>
+                    </li>
+                    <li class="list-group-item px-0">
+                        <b>Member since</b> <span class="float-end">{{ Auth::user()->created_at->format('F Y') }}</span>
+                    </li>
+                    <li class="list-group-item px-0">
+                        <b>Machines</b> <span class="float-end">{{ Auth::user()->machines()->count() }}</span>
+                    </li>
+                </ul>
+            </x-adminlte-card>
         </div>
-        <div class="col-md-8">
-            <div class="box ">
-                <div class="box-header with-border">
-                    <h3 class="box-title">User</h3>
-                </div>
+        <div class="col-lg-8">
+            <x-adminlte-card title="User">
+                <form method="POST" action="{{ route('user.save') }}">
+                    @csrf
 
-                <div class="box-body">
-                    {{ Form::model(Auth::user(), ['route' => 'user.save', 'method' => 'POST']) }}
+                    <x-adminlte-select name="timezone" label="Time zone">
+                        <x-adminlte-options :options="$timezones->all()" :selected="old('timezone', Auth::user()->timezone)"/>
+                        <x-slot name="bottomSlot">
+                            <div class="form-text">Used to display dates and times in your timezone.</div>
+                        </x-slot>
+                    </x-adminlte-select>
 
-                    <div class="form-group">
-                        {{ Form::label('timezone', 'Time zone') }}
-                        {{ Form::select('timezone', $timezones, null, ['id' => 'timezone', 'class' => 'form-control']) }}
-                        <span class="help-block">Used to display dates and times in your timezone.</span>
-                    </div>
+                    <x-adminlte-button type="submit" theme="primary" label="Save"/>
+                </form>
+            </x-adminlte-card>
 
-                    {{ Form::submit('Save', ['class' => 'btn btn-primary']) }}
+            <x-adminlte-card theme="warning" theme-mode="outline" title="Notification services">
+                <blockquote class="border-start border-4 ps-3">
+                    <p class="mb-0">If no notification services are configured, email is used to send notifications.</p>
+                </blockquote>
 
-                    {{ Form::close() }}
-                </div>
-            </div>
+                <form method="POST" action="{{ route('user.save') }}">
+                    @csrf
 
-            <div class="box box-warning">
-                <div class="box-header with-border">
-                    <h3 class="box-title">Notification services</h3>
-                </div>
-
-                <div class="box-body">
-                    <blockquote>If no notification services are configured, email is used to send notifications.</blockquote>
-                    {{ Form::model(Auth::user(), ['route' => 'user.save', 'method' => 'POST']) }}
-                    <h3>
+                    <h3 class="fs-4">
                         Pushover
-                        <small>
-                            @if (isset(Auth::user()->pushover_user_key))
-                                <span class="label label-success">Configured</span>
-                            @else
-                                <span class="label label-default">Not configured</span>
-                            @endif
-                        </small>
+                        @if (isset(Auth::user()->pushover_user_key))
+                            <span class="badge text-bg-success">Configured</span>
+                        @else
+                            <span class="badge text-bg-secondary">Not configured</span>
+                        @endif
                     </h3>
-                    <div class="form-group">
-                        {{ Form::label('pushover_user_key', 'User key') }}
-                        {{ Form::text('pushover_user_key', null, array('class' => 'form-control', 'placeholder' => 'Your user key')) }}
-                        <span class="help-block">Your user key can be found when logged in at <a href="https://pushover.net/" target="_blank">pushover.net</a>.</span>
-                    </div>
 
-                    {{ Form::submit('Save', ['class' => 'btn btn-primary']) }}
+                    <x-adminlte-input name="pushover_user_key" label="User key" placeholder="Your user key" :value="Auth::user()->pushover_user_key" enable-old-support>
+                        <x-slot name="bottomSlot">
+                            <div class="form-text">Your user key can be found when logged in at <a href="https://pushover.net/" target="_blank" rel="noopener">pushover.net</a>.</div>
+                        </x-slot>
+                    </x-adminlte-input>
 
-                    {{ Form::close() }}
-                </div>
-            </div>
+                    <x-adminlte-button type="submit" theme="primary" label="Save"/>
+                </form>
+            </x-adminlte-card>
         </div>
     </div>
 @stop

@@ -176,4 +176,17 @@ return [
 
     'http_only' => true,
 
+    /*
+    |--------------------------------------------------------------------------
+    | Session Serialization
+    |--------------------------------------------------------------------------
+    |
+    | The session data is stored as JSON instead of serialized PHP, so a leaked
+    | application key can not be used to make the application unserialize
+    | arbitrary objects. Sessions written before this was set start empty.
+    |
+    */
+
+    'serialization' => 'json',
+
 ];

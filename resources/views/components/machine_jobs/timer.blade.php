@@ -1,5 +1,5 @@
 <div class="info-box machine-job-timer">
-    <span class="info-box-icon bg-blue"><i class="fa fa-clock-o"></i></span>
+    <span class="info-box-icon text-bg-primary"><i class="bi bi-clock"></i></span>
     <div class="info-box-content">
         <span class="info-box-text">Started</span>
         <span class="info-box-number">
@@ -8,7 +8,7 @@
                 $startTime = $job->created_at->timezone(Auth::user()->timezone);
             @endphp
             {{ $startTime->format('G:i') }}
-            <span class="small hidden-md hidden-sm">{{ $startTime->format('d-m-Y') }}</span>
+            <span class="small d-md-none d-xl-inline">{{ $startTime->format('d-m-Y') }}</span>
         </span>
         <span class="info-box-text">Estimated finish time</span>
         <span class="info-box-number">
@@ -17,7 +17,7 @@
                 $finishTime = $startTime->addSeconds($job->duration);
             @endphp
             {{ $finishTime->format('G:i') }}
-            <span class="small hidden-md hidden-sm">{{ $finishTime->format('d-m-Y') }}</span>
+            <span class="small d-md-none d-xl-inline">{{ $finishTime->format('d-m-Y') }}</span>
         </span>
     </div>
     <!-- /.info-box-content -->

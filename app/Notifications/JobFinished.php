@@ -67,7 +67,7 @@ class JobFinished extends Notification implements ShouldQueue
     /**
      * Get the Pushover representation of the notification.
      *
-     * @param $notifiable
+     * @param  $notifiable
      * @return PushoverMessage
      */
     public function toPushover($notifiable)

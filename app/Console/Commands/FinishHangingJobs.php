@@ -28,18 +28,18 @@ class FinishHangingJobs extends Command
      */
     public function handle()
     {
+        $hours = (int) $this->option('hours');
+
         // Determine cut-off time for which jobs to finish.
-        $timelimit = Carbon::now()->subHours(
-            $this->option('hours')
-        );
+        $timelimit = Carbon::now()->subHours($hours);
 
         $this->info(sprintf(
             'Active jobs created before %s will now be completed.',
             $timelimit->toDateTimeString()
         ));
 
-        dispatch_now(
-            new \App\Jobs\FinishHangingJobs($this->option('hours'))
+        dispatch_sync(
+            new \App\Jobs\FinishHangingJobs($hours)
         );
     }
 }

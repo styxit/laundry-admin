@@ -50,6 +50,29 @@ class User extends Authenticatable
     }
 
     /**
+     * The avatar of the user, AdminLTE shows it in the user menu.
+     *
+     * @return string
+     */
+    public function adminlte_image()
+    {
+        return 'https://www.gravatar.com/avatar/'.md5(trim($this->email)).'?'.http_build_query([
+            'size' => '256',
+            'default' => 'mm',
+        ]);
+    }
+
+    /**
+     * The description of the user, AdminLTE shows it in the user menu.
+     *
+     * @return string
+     */
+    public function adminlte_desc()
+    {
+        return 'Member since '.$this->created_at->format('F Y');
+    }
+
+    /**
      * Relation to the Machines owned by this User.
      */
     public function machines()

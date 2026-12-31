@@ -1,7 +1,7 @@
 @if ($job->completed)
-<div class="info-box bg-green">
+<div class="info-box text-bg-success">
 @else
-<div class="info-box bg-aqua">
+<div class="info-box text-bg-info">
 @endif
     <span class="info-box-icon">
         @include('components.machine_jobs.icon', ['job' => $job, 'showText' => false])

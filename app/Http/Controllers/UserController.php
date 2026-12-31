@@ -34,10 +34,10 @@ class UserController extends Controller
     {
         $user = User::findOrFail(Auth::id());
         if ($request->has('pushover_user_key')) {
-            $user->pushover_user_key = $request->get('pushover_user_key');
+            $user->pushover_user_key = $request->input('pushover_user_key');
         }
         if ($request->has('timezone')) {
-            $user->timezone = $request->get('timezone');
+            $user->timezone = $request->input('timezone');
         }
 
         if ($user->save()) {
