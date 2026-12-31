@@ -1,11 +1,11 @@
 <span>
     @if ($showText === true && $job->completed)
-        <span class="text-green"> <i class="fa fa-check-circle-o"></i> Completed</span>
+        <span class="text-success"><i class="bi bi-check-circle"></i> Completed</span>
     @elseif ($showText === true && !$job->completed)
-        <span><i class="fa fa-circle-o-notch fa-spin"></i> Running</span>
+        <span><span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Running</span>
     @elseif ($job->completed)
-        <i class="fa fa-check-circle-o"></i>
+        <i class="bi bi-check-circle"></i>
     @else
-        <i class="fa fa-circle-o-notch fa-spin"></i>
+        <span class="spinner-border" aria-hidden="true"></span>
     @endif
 </span>

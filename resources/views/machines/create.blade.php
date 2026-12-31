@@ -3,33 +3,19 @@
 @section('title', 'Machines')
 
 @section('content_header')
-    <h1>Machines</h1>
+    <h1 class="fs-3 mb-0">Machines</h1>
 @stop
 
 @section('content')
-    <div class="box box-primary">
-        <div class="box-header with-border">
-            <h3 class="box-title">Create a new machine</h3>
-        </div>
-        {!! Form::open(['url' => 'machines']) !!}
-        <div class="box-body">
+    <x-adminlte-card theme="primary" theme-mode="outline" title="Create a new machine">
+        <form method="POST" action="{{ route('machines.store') }}">
+            @csrf
 
-        <div class="form-group">
-            {{ Form::label('name', 'Name') }}
-            {{ Form::text('name', null, array('class' => 'form-control')) }}
-        </div>
-        <div class="form-group">
-            {{ Form::label('brand', 'Brand') }}
-            {{ Form::text('brand', null, array('class' => 'form-control')) }}
-        </div>
-        <div class="form-group">
-            {{ Form::label('model', 'Model') }}
-            {{ Form::text('model', null, array('class' => 'form-control')) }}
-        </div>
+            <x-adminlte-input name="name" label="Name" enable-old-support/>
+            <x-adminlte-input name="brand" label="Brand" enable-old-support/>
+            <x-adminlte-input name="model" label="Model" enable-old-support/>
 
-        {{ Form::submit('Create', array('class' => 'btn btn-primary')) }}
-
-        {!! Form::close() !!}
-        </div>
-    </div>
+            <x-adminlte-button type="submit" theme="primary" label="Create"/>
+        </form>
+    </x-adminlte-card>
 @stop
